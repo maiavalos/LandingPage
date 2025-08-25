@@ -21,7 +21,6 @@ const ChatbotWidget: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    // when opened, move focus to close button for accessibility
     if (open) {
       setTimeout(() => closeButtonRef.current?.focus(), 0);
     }
@@ -45,30 +44,28 @@ const ChatbotWidget: React.FC = () => {
         <div
           className="fixed right-6 z-[1000] w-[380px] max-w-[98vw] rounded-3xl flex flex-col overflow-hidden animate-fade-in-up chatbot-gradient-bg chatbot-shadow chatbot-border"
           style={{
-            // keep the widget from overflowing the viewport: use the smaller of 600px or the available viewport height minus header/footer space
             height: 'min(600px, calc(100vh - 96px))',
             maxHeight: 'calc(100vh - 96px)',
-            // ensure it sits above the floating button and device safe areas
             bottom: '6rem',
             paddingBottom: 'env(safe-area-inset-bottom)',
           }}
         >
-          {/* Close button moderno */}
+          {/* Botón de cerrar negro */}
           <button
             ref={closeButtonRef}
             onClick={() => {
               setOpen(false);
-              // return focus to floating button after close
               setTimeout(() => floatButtonRef.current?.focus(), 0);
             }}
             aria-label="Cerrar chat"
             title="Cerrar"
-            className="absolute top-4 right-4 z-[1100] w-9 h-9 flex items-center justify-center rounded-full bg-white/8 dark:bg-black/40 backdrop-blur-sm border border-white/10 dark:border-white/6 text-white hover:scale-105 transform transition shadow-md focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+            className="absolute top-4 right-4 z-[1100] w-9 h-9 flex items-center justify-center rounded-full 
+              bg-black text-white backdrop-blur-sm border border-gray-700 hover:bg-gray-800 transform transition-shadow shadow-md focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
           >
             <FiX size={18} />
           </button>
 
-          {/* allow the inner app area to scroll if its content exceeds available space */}
+          {/* Área interna scrollable */}
           <div className="flex-1 overflow-auto">
             <App />
           </div>
@@ -100,7 +97,6 @@ const ChatbotWidget: React.FC = () => {
             box-shadow: 0 0 0 2.5px rgba(13,148,136,0.13) inset !important;
           }
         }
-        /* Forzar prioridad sobre Tailwind y dark: */
         .chatbot-gradient-bg, .chatbot-gradient-bg * {
           background-blend-mode: normal !important;
         }
